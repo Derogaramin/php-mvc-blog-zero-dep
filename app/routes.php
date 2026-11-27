@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * تعریف مسیرهای برنامه
+ *
+ * همه مسیرها در این فایل ثبت می‌شوند. ترتیب مهم نیست چون روتر
+ * تطبیق دقیق سگمنت انجام می‌دهد.
+ *
+ * @package App
+ */
+
+use App\Controllers\AdminCategoryController;
+use App\Controllers\AdminCommentController;
+use App\Controllers\AdminController;
+use App\Controllers\AdminPostController;
+use App\Controllers\AuthController;
+use App\Controllers\HomeController;
+use App\Controllers\PostController;
+use App\Core\Router;
+use App\Middlewares\AuthMiddleware;
+use App\Middlewares\CsrfMiddleware;
+
+/** @var Router $router */
+$router = $router ?? null;
+if ($router === null) {
+    return;
+}
+
+// میان‌افزار سراسری CSRF برای همه درخواست‌های POST/PUT/DELETE
+$router->use([CsrfMiddleware::class, 'verify']);
+
+// ===== مسیرهای عمومی =====
+$router->get('/', [HomeController::class, 'index'], 'home');
+$router->get('/about', [HomeController::class, 'about'], 'about');
+$router->get('/posts', [PostController::class, 'index'], 'posts.index');
+$router->get('/post/{slug}', [PostController::class, 'show'], 'posts.show');
+$router->post('/post/{slug}/comment', [PostController::class, 'comment'], 'posts.comment');
+$router->get('/category/{slug}', [PostController::class, 'byCategory'], 'category.show');
+$router->get('/tag/{slug}', [PostController::class, 'byTag'], 'tag.show');
+$router->get('/author/{id}', [PostController::class, 'byAuthor'], 'author.show');
+$router->get('/search', [PostController::class, 'search'], 'search');
+
+// ===== مسیرهای احراز هویت =====
+$router->get('/login', [AuthController::class, 'showLogin'], 'login');
+$router->post('/login', [AuthController::class, 'login'], 'login.post');
+$router->get('/register', [AuthController::class, 'showRegister'], 'register');
+$router->post('/register', [AuthController::class, 'register'], 'register.post');
+$router->post('/logout', [AuthController::class, 'logout'], 'logout');
+
+// ===== مسیرهای مدیریت (با میان‌افزار admin) =====
+$router->group(['prefix' => '/admin', 'middleware' => [[AuthMiddleware::class, 'requireAdmin']]], function (Router $router): void {
+    // داشبورد
+    $router->get('/', [AdminController::class, 'dashboard'], 'admin.dashboard');
+    $router->get('', [AdminController::class, 'dashboard'], 'admin.dashboard.alt');
+
+    // پست‌ها
+    $router->get('/posts', [AdminPostController::class, 'index'], 'admin.posts.index');
+    $router->get('/posts/create', [AdminPostController::class, 'create'], 'admin.posts.create');
+    $router->post('/posts/create', [AdminPostController::class, 'store'], 'admin.posts.store');
+    $router->get('/posts/{id}/edit', [AdminPostController::class, 'edit'], 'admin.posts.edit');
+    $router->post('/posts/{id}/edit', [AdminPostController::class, 'update'], 'admin.posts.update');
+    $router->post('/posts/{id}/delete', [AdminPostController::class, 'delete'], 'admin.posts.delete');
+
+    // دسته‌ها
+    $router->get('/categories', [AdminCategoryController::class, 'index'], 'admin.categories.index');
+    $router->post('/categories/create', [AdminCategoryController::class, 'store'], 'admin.categories.store');
+    $router->get('/categories/{id}/edit', [AdminCategoryController::class, 'edit'], 'admin.categories.edit');
+    $router->post('/categories/{id}/edit', [AdminCategoryController::class, 'update'], 'admin.categories.update');
+    $router->post('/categories/{id}/delete', [AdminCategoryController::class, 'delete'], 'admin.categories.delete');
+
+    // نظرات
+    $router->get('/comments', [AdminCommentController::class, 'index'], 'admin.comments.index');
+    $router->post('/comments/{id}/approve', [AdminCommentController::class, 'approve'], 'admin.comments.approve');
+    $router->post('/comments/{id}/spam', [AdminCommentController::class, 'spam'], 'admin.comments.spam');
+    $router->post('/comments/{id}/pending', [AdminCommentController::class, 'pending'], 'admin.comments.pending');
+    $router->post('/comments/{id}/delete', [AdminCommentController::class, 'delete'], 'admin.comments.delete');
+});
