@@ -40,8 +40,8 @@ $view->start('content'); ?>
                 ✍ <?= Helper::e($post['author_name']) ?>
             </a>
             <span class="meta-date">🕒 <?= Helper::formatDate($post['published_at'] ?? $post['created_at']) ?></span>
-            <span class="meta-views">👁 <?= number_format((int) $post['views']) ?> بازدید</span>
-            <span class="meta-reading">📖 <?= Helper::readingTime((string) $post['content']) ?> دقیقه مطالعه</span>
+            <span class="meta-views">👁 <?= Helper::faNumber($post['views']) ?> بازدید</span>
+            <span class="meta-reading">📖 <?= Helper::faNumber(Helper::readingTime((string) $post['content'])) ?> دقیقه مطالعه</span>
         </div>
     </header>
 
@@ -57,8 +57,25 @@ $view->start('content'); ?>
         </div>
     <?php endif; ?>
 
+    <?php
+    // Table of Contents (اگر پست تیترهای سطح ۲+ داشته باشد)
+    $headings = Helper::headings((string) $post['content']);
+    if (count($headings) >= 3):
+    ?>
+    <details class="post-toc" open>
+        <summary>📚 فهرست مطالب</summary>
+        <ol class="toc-list">
+            <?php foreach ($headings as $h): ?>
+                <li class="toc-level-<?= (int) $h['level'] ?>">
+                    <a href="#<?= Helper::e($h['id']) ?>"><?= Helper::e($h['text']) ?></a>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </details>
+    <?php endif; ?>
+
     <div class="post-content">
-        <?= nl2br(Helper::e($post['content'])) ?>
+        <?= Helper::markdown((string) $post['content']) ?>
     </div>
 
     <?php if (!empty($tags)): ?>

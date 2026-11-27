@@ -15,6 +15,7 @@ namespace App\Helpers;
 
 use App\Core\App;
 use App\Core\Config;
+use App\Core\Markdown;
 use App\Core\Session;
 use App\Core\View;
 use App\Models\User;
@@ -125,42 +126,36 @@ final class Helper
     }
 
     /**
-     * تاریخ خوانا.
+     * تاریخ خوانا به شمسی (Jalali).
      */
-    public static function formatDate(mixed $value, string $format = 'Y-m-d H:i'): string
+    public static function formatDate(mixed $value, string $format = 'j F Y'): string
     {
-        return View::date($value, $format);
+        return JalaliDate::format($value, $format);
     }
 
     /**
-     * تبدیل ثانیه به زمان نسبی (مثلاً "۳ ساعت پیش").
+     * تبدیل ثانیه به زمان نسبی (مثلاً "۳ ساعت پیش") — با اعداد فارسی.
      */
     public static function timeAgo(mixed $value): string
     {
-        if ($value === null || $value === '') {
-            return '';
-        }
-        $ts = is_numeric($value) ? (int) $value : strtotime((string) $value);
-        if ($ts === false) {
-            return '';
-        }
-        $diff = time() - $ts;
-        if ($diff < 60) {
-            return 'لحظاتی پیش';
-        }
-        if ($diff < 3600) {
-            return floor($diff / 60) . ' دقیقه پیش';
-        }
-        if ($diff < 86400) {
-            return floor($diff / 3600) . ' ساعت پیش';
-        }
-        if ($diff < 2592000) {
-            return floor($diff / 86400) . ' روز پیش';
-        }
-        if ($diff < 31536000) {
-            return floor($diff / 2592000) . ' ماه پیش';
-        }
-        return floor($diff / 31536000) . ' سال پیش';
+        return JalaliDate::timeAgo($value);
+    }
+
+    /**
+     * نمایش اعداد فارسی.
+     */
+    public static function faDigits(mixed $value): string
+    {
+        return JalaliDate::toPersianDigits((string) $value);
+    }
+
+    /**
+     * نمایش عدد با جداکننده هزارگان فارسی.
+     */
+    public static function faNumber(mixed $value): string
+    {
+        $n = is_numeric($value) ? (int) $value : 0;
+        return JalaliDate::toPersianDigits(number_format($n));
     }
 
     /**
@@ -208,6 +203,24 @@ final class Helper
             'spam' => 'هرزنامه',
             default => $status,
         };
+    }
+
+    /**
+     * تبدیل محتوای Markdown به HTML امن.
+     */
+    public static function markdown(string $markdown): string
+    {
+        return Markdown::toHtml($markdown);
+    }
+
+    /**
+     * استخراج تیترها برای Table of Contents.
+     *
+     * @return array<int, array{level: int, text: string, id: string}>
+     */
+    public static function headings(string $markdown): array
+    {
+        return Markdown::extractHeadings($markdown);
     }
 
     /**
