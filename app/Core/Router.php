@@ -136,6 +136,12 @@ final class Router
                 http_response_code(405);
                 exit('405 Method Not Allowed');
             }
+            // اگر یک کنترلر 404 سفارشی تعریف شده، از آن استفاده کن
+            if (isset($ctx['not_found_handler']) && is_callable($ctx['not_found_handler'])) {
+                http_response_code(404);
+                $ctx['not_found_handler']($ctx);
+                return;
+            }
             http_response_code(404);
             exit('404 Not Found');
         }

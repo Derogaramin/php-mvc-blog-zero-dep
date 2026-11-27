@@ -102,7 +102,7 @@ final class AdminCategoryController extends Controller
             return;
         }
 
-        $categories = Category::all();
+        $categories = Category::allWithCounts();
 
         $this->view('admin/categories/form', [
             'title' => 'ویرایش دسته: ' . $category->name(),

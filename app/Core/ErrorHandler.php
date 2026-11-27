@@ -47,7 +47,19 @@ final class ErrorHandler
             'line' => $e->getLine(),
         ]);
 
-        http_response_code(500);
+        // در CLI mode فقط چاپ کن و exit کن — بدون header
+        if (PHP_SAPI === 'cli') {
+            fwrite(STDERR, "Fatal error: " . $e->getMessage() . "\n");
+            fwrite(STDERR, "  in " . $e->getFile() . ":" . $e->getLine() . "\n");
+            if ($this->debug) {
+                fwrite(STDERR, $e->getTraceAsString() . "\n");
+            }
+            exit(1);
+        }
+
+        if (!headers_sent()) {
+            http_response_code(500);
+        }
 
         // اگر هدرها قبلاً ارسال شده، فقط پیام ساده
         if (headers_sent()) {

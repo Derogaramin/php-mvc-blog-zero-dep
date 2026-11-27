@@ -176,6 +176,21 @@ final class App
         View::share('app', $this);
         // user فعلی به‌صورت lazy در helper بارگذاری می‌شود
 
-        $router->dispatch($request, ['app' => $this]);
+        // handler سفارشی برای 404
+        $notFoundHandler = function (array $ctx): void {
+            $app = $ctx['app'] ?? self::instance();
+            $view = $app->view();
+            $currentUser = \App\Helpers\Helper::user();
+            $response = new Response();
+            $response->setStatus(404)->securityHeaders();
+            $body = $view->renderWithLayout('layouts/public', 'errors/404', [
+                'title' => 'صفحه یافت نشد',
+                'message' => 'صفحه موردنظر یافت نشد.',
+                'currentUser' => $currentUser,
+            ]);
+            $response->send($body);
+        };
+
+        $router->dispatch($request, ['app' => $this, 'not_found_handler' => $notFoundHandler]);
     }
 }

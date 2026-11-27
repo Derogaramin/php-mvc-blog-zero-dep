@@ -53,7 +53,7 @@ final class AdminPostController extends Controller
      */
     public function create(array $ctx): void
     {
-        $categories = Category::all();
+        $categories = Category::allWithCounts();
 
         $this->view('admin/posts/form', [
             'title' => 'ایجاد پست جدید',
@@ -106,7 +106,7 @@ final class AdminPostController extends Controller
                     'content' => $content, 'category_id' => $categoryId,
                     'status' => $status, 'allow_comments' => $allowComments ? 1 : 0,
                 ],
-                'categories' => Category::all(),
+                'categories' => Category::allWithCounts(),
                 'tags' => $tagsInput,
                 'isEdit' => false,
                 'errors' => $validator->errors(),
@@ -169,7 +169,7 @@ final class AdminPostController extends Controller
             return;
         }
 
-        $categories = Category::all();
+        $categories = Category::allWithCounts();
         $tags = Tag::forPost($post->id());
         $tagsStr = implode(', ', array_map(static fn (array $t): string => $t['name'], $tags));
 
@@ -237,7 +237,7 @@ final class AdminPostController extends Controller
                     'status' => $status, 'allow_comments' => $allowComments ? 1 : 0,
                     'featured_image' => $featuredImage,
                 ]),
-                'categories' => Category::all(),
+                'categories' => Category::allWithCounts(),
                 'tags' => $tagsInput,
                 'isEdit' => true,
                 'errors' => $validator->errors(),
