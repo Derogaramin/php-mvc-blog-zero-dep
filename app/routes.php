@@ -15,9 +15,11 @@ use App\Controllers\AdminCategoryController;
 use App\Controllers\AdminCommentController;
 use App\Controllers\AdminController;
 use App\Controllers\AdminPostController;
+use App\Controllers\AdminUserController;
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Controllers\PostController;
+use App\Controllers\ProfileController;
 use App\Core\Router;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
@@ -49,6 +51,14 @@ $router->get('/register', [AuthController::class, 'showRegister'], 'register');
 $router->post('/register', [AuthController::class, 'register'], 'register.post');
 $router->post('/logout', [AuthController::class, 'logout'], 'logout');
 
+// ===== مسیرهای پروفایل (لاگین‌شده) =====
+$router->group(['prefix' => '/profile', 'middleware' => [[AuthMiddleware::class, 'requireLogin']]], function (Router $router): void {
+    $router->get('/', [ProfileController::class, 'show'], 'profile.show');
+    $router->get('', [ProfileController::class, 'show'], 'profile.show.alt');
+    $router->post('/', [ProfileController::class, 'update'], 'profile.update');
+    $router->post('/password', [ProfileController::class, 'changePassword'], 'profile.password');
+});
+
 // ===== مسیرهای مدیریت (با میان‌افزار admin) =====
 $router->group(['prefix' => '/admin', 'middleware' => [[AuthMiddleware::class, 'requireAdmin']]], function (Router $router): void {
     // داشبورد
@@ -76,4 +86,11 @@ $router->group(['prefix' => '/admin', 'middleware' => [[AuthMiddleware::class, '
     $router->post('/comments/{id}/spam', [AdminCommentController::class, 'spam'], 'admin.comments.spam');
     $router->post('/comments/{id}/pending', [AdminCommentController::class, 'pending'], 'admin.comments.pending');
     $router->post('/comments/{id}/delete', [AdminCommentController::class, 'delete'], 'admin.comments.delete');
+
+    // کاربران
+    $router->get('/users', [AdminUserController::class, 'index'], 'admin.users.index');
+    $router->get('/users/{id}/edit', [AdminUserController::class, 'edit'], 'admin.users.edit');
+    $router->post('/users/{id}/edit', [AdminUserController::class, 'update'], 'admin.users.update');
+    $router->post('/users/{id}/delete', [AdminUserController::class, 'delete'], 'admin.users.delete');
 });
+
