@@ -70,7 +70,30 @@ final class Markdown
         $blocks = preg_split('/\n\s*\n/', $text) ?: [];
         $html = [];
 
+        // ادغام بلوک‌های لیست متوالی از همان نوع
+        $mergedBlocks = [];
+        $prevListType = null; // 'ul' or 'ol'
         foreach ($blocks as $block) {
+            $block = trim($block);
+            if ($block === '') {
+                $prevListType = null;
+                continue;
+            }
+            $lines = preg_split('/\n/', $block) ?: [];
+            $isUl = self::isUnorderedList($lines);
+            $isOl = self::isOrderedList($lines);
+            $currentType = $isUl ? 'ul' : ($isOl ? 'ol' : null);
+            if ($currentType !== null && $currentType === $prevListType) {
+                // ادغام با بلوک قبلی
+                $lastIdx = count($mergedBlocks) - 1;
+                $mergedBlocks[$lastIdx] .= "\n" . $block;
+            } else {
+                $mergedBlocks[] = $block;
+            }
+            $prevListType = $currentType;
+        }
+
+        foreach ($mergedBlocks as $block) {
             $block = trim($block);
             if ($block === '') {
                 continue;
