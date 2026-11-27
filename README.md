@@ -30,12 +30,15 @@
 ## نصب
 
 ```bash
-# ۱) کلون یا استخراج پروژه
+# ۱) استخراج ZIP
+unzip blog-mvc.zip -d blog
 cd blog
 
 # ۲) کپی فایل محیط
 cp .env.example .env
 # ویرایش مقادیر (به‌ویژه APP_KEY)
+# برای تولید کلید تصادفی:
+php scripts/generate-key.php
 
 # ۳) اجرای migrationها و seed اولیه
 php scripts/migrate.php
