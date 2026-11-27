@@ -13,46 +13,47 @@ $view->start('content'); ?>
     <div class="stat-card">
         <div class="stat-icon">📝</div>
         <div class="stat-body">
-            <div class="stat-value"><?= number_format((int) $stats['posts']) ?></div>
+            <div class="stat-value"><?= Helper::faNumber($stats['posts'] ?? 0) ?></div>
             <div class="stat-label">کل پست‌ها</div>
-            <div class="stat-sub"><?= (int) $stats['published'] ?> منتشرشده، <?= (int) $stats['drafts'] ?> پیش‌نویس</div>
+            <div class="stat-sub"><?= Helper::faNumber($stats['published'] ?? 0) ?> منتشرشده، <?= Helper::faNumber($stats['drafts'] ?? 0) ?> پیش‌نویس</div>
         </div>
     </div>
 
-    <div class="stat-card">
+    <div class="stat-card stat-warning">
         <div class="stat-icon">💬</div>
         <div class="stat-body">
-            <div class="stat-value"><?= number_format((int) $stats['comments']) ?></div>
+            <div class="stat-value"><?= Helper::faNumber($stats['comments'] ?? 0) ?></div>
             <div class="stat-label">کل نظرات</div>
-            <div class="stat-sub"><?= (int) $stats['pending_comments'] ?> در انتظار تأیید</div>
+            <div class="stat-sub"><?= Helper::faNumber($stats['pending_comments'] ?? 0) ?> در انتظار تأیید</div>
         </div>
     </div>
 
-    <div class="stat-card">
+    <div class="stat-card stat-info">
         <div class="stat-icon">👥</div>
         <div class="stat-body">
-            <div class="stat-value"><?= number_format((int) $stats['users']) ?></div>
+            <div class="stat-value"><?= Helper::faNumber($stats['users'] ?? 0) ?></div>
             <div class="stat-label">کاربران</div>
         </div>
     </div>
 
-    <div class="stat-card">
+    <div class="stat-card stat-success">
         <div class="stat-icon">🏷️</div>
         <div class="stat-body">
-            <div class="stat-value"><?= number_format((int) $stats['categories']) ?></div>
+            <div class="stat-value"><?= Helper::faNumber($stats['categories'] ?? 0) ?></div>
             <div class="stat-label">دسته‌ها</div>
         </div>
     </div>
 </div>
 
 <div class="dashboard-actions">
-    <a href="<?= Helper::url('/admin/posts/create') ?>" class="btn btn-primary">✍ پست جدید</a>
-    <a href="<?= Helper::url('/admin/categories') ?>" class="btn btn-secondary">🏷️ دسته جدید</a>
-    <?php if (!empty($stats['pending_comments'])): ?>
+    <a href="<?= Helper::url('/admin/posts/create') ?>" class="btn btn-primary">+ پست جدید</a>
+    <a href="<?= Helper::url('/admin/categories') ?>" class="btn btn-secondary">+ دسته جدید</a>
+    <?php if (($stats['pending_comments'] ?? 0) > 0): ?>
         <a href="<?= Helper::url('/admin/comments?status=pending') ?>" class="btn btn-warning">
-            💬 <?= (int) $stats['pending_comments'] ?> نظر در انتظار
+            <?= Helper::faNumber($stats['pending_comments']) ?> نظر در انتظار
         </a>
     <?php endif; ?>
+    <a href="<?= Helper::url('/admin/backup') ?>" class="btn btn-ghost">📦 بکاپ دیتابیس</a>
 </div>
 
 <div class="dashboard-row">
@@ -77,6 +78,9 @@ $view->start('content'); ?>
                                         <?= Helper::postStatusLabel((string) $post['status']) ?>
                                     </span>
                                     <span><?= Helper::timeAgo($post['created_at']) ?></span>
+                                    <?php if ((int) ($post['comments_count'] ?? 0) > 0): ?>
+                                        <span>💬 <?= Helper::faNumber($post['comments_count']) ?></span>
+                                    <?php endif; ?>
                                 </div>
                             </li>
                         <?php endforeach; ?>
