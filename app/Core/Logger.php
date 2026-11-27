@@ -22,7 +22,7 @@ final class Logger
     private const REDACT = ['password', 'password_confirm', 'token', 'secret', 'key', 'api_key', 'app_key', 'csrf'];
 
     private string $file;
-    private int $minLevel;
+    private string $minLevel;
 
     public function __construct(string $file, string $minLevel = 'debug')
     {
