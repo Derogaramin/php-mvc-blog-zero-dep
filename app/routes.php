@@ -16,8 +16,10 @@ use App\Controllers\AdminCommentController;
 use App\Controllers\AdminController;
 use App\Controllers\AdminPostController;
 use App\Controllers\AdminUserController;
+use App\Controllers\ArchiveController;
 use App\Controllers\AuthController;
 use App\Controllers\BackupController;
+use App\Controllers\ContactController;
 use App\Controllers\FeedController;
 use App\Controllers\HomeController;
 use App\Controllers\NewsletterController;
@@ -56,6 +58,9 @@ $router->get('/category/{slug}', [PostController::class, 'byCategory'], 'categor
 $router->get('/tag/{slug}', [PostController::class, 'byTag'], 'tag.show');
 $router->get('/author/{id}', [PostController::class, 'byAuthor'], 'author.show');
 $router->get('/search', [PostController::class, 'search'], 'search');
+$router->get('/archive', [ArchiveController::class, 'index'], 'archive.index');
+$router->get('/contact', [ContactController::class, 'show'], 'contact.show');
+$router->post('/contact', [ContactController::class, 'submit'], 'contact.submit');
 
 // ===== مسیرهای احراز هویت =====
 $router->get('/login', [AuthController::class, 'showLogin'], 'login');

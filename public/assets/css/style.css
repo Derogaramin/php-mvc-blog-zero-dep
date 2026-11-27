@@ -1561,6 +1561,90 @@ a.page-link:hover {
     max-width: 900px;
     margin: 0 auto;
 }
+
+/* === Archive page === */
+.archive-group {
+    margin-bottom: var(--space-8);
+}
+.archive-month {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.archive-count {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
+}
+.archive-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+.archive-item {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+.archive-item:hover { background: var(--color-bg-mute); }
+.archive-item a {
+    color: var(--color-text);
+    font-weight: 500;
+    flex: 1;
+}
+.archive-item a:hover { color: var(--color-primary); }
+.archive-date {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+/* === Contact page === */
+.contact-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    align-items: start;
+}
+@media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
+}
+.contact-info .info-item {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+    align-items: flex-start;
+}
+.contact-info .info-item:last-child { border-bottom: none; }
+.contact-info .info-icon {
+    font-size: var(--text-xl);
+    flex-shrink: 0;
+}
+.contact-info .info-item strong {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--color-heading);
+}
+.contact-info .info-item p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* === Profile page === */
 .profile-header {
     display: flex;
     gap: var(--space-5);

@@ -90,7 +90,9 @@ $popularTags = Tag::allWithCounts();
                 <ul>
                     <li><a href="<?= Helper::url('/') ?>">خانه</a></li>
                     <li><a href="<?= Helper::url('/posts') ?>">پست‌ها</a></li>
+                    <li><a href="<?= Helper::url('/archive') ?>">آرشیو</a></li>
                     <li><a href="<?= Helper::url('/about') ?>">درباره</a></li>
+                    <li><a href="<?= Helper::url('/contact') ?>">تماس</a></li>
                     <li>
                         <form class="search-form" action="<?= Helper::url('/search') ?>" method="get" role="search">
                             <input type="search" name="q" placeholder="جستجو..." aria-label="جستجو"
