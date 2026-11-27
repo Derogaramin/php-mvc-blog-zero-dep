@@ -11,9 +11,9 @@
 }
 
 .admin-layout {
-    display: grid;
-    grid-template-columns: var(--admin-sidebar-width) 1fr;
     min-height: 100vh;
+    /* sidebar is position:fixed, so we don't use grid here */
+    /* admin-main takes full width minus sidebar via margin-right */
 }
 
 /* === Sidebar === */
