@@ -114,35 +114,54 @@ $view->start('content'); ?>
 </section>
 <?php endif; ?>
 
+<?php
+// Recursive comment rendering function
+$renderComments = function (array $comments) use (&$renderComments, $post, $currentUser, $allowComments): void {
+    if (empty($comments)) return;
+    echo '<ul class="comments-list' . ($comments[0]['parent_id'] ?? null ? ' comment-children' : '') . '">';
+    foreach ($comments as $comment):
+        $avatar = mb_substr((string) $comment['author_name'], 0, 1);
+?>
+        <li class="comment-item" id="comment-<?= (int) $comment['id'] ?>">
+            <div class="comment-avatar"><?= Helper::e($avatar) ?></div>
+            <div class="comment-body">
+                <div class="comment-meta">
+                    <strong class="comment-author"><?= Helper::e($comment['author_name']) ?></strong>
+                    <span class="comment-date"><?= Helper::timeAgo($comment['created_at']) ?></span>
+                    <?php if ($allowComments): ?>
+                        <a href="#" class="comment-reply-link"
+                           onclick="document.getElementById('parent_id').value='<?= (int) $comment['id'] ?>';
+                                    document.getElementById('comment-form').scrollIntoView({behavior:'smooth'});
+                                    document.getElementById('content').focus();
+                                    return false;">پاسخ</a>
+                    <?php endif; ?>
+                </div>
+                <div class="comment-content">
+                    <?= nl2br(Helper::e($comment['content'])) ?>
+                </div>
+            </div>
+            <?php if (!empty($comment['children'])): ?>
+                <?php $renderComments($comment['children']); ?>
+            <?php endif; ?>
+        </li>
+    <?php
+    endforeach;
+    echo '</ul>';
+};
+?>
+
 <section class="comments-section" id="comments">
     <h2 class="comments-title">
         نظرات
         <?php if (!empty($comments)): ?>
-            <span class="comments-count">(<?= count($comments) ?>)</span>
+            <span class="comments-count">(<?= Helper::faNumber(count($comments)) ?>)</span>
         <?php endif; ?>
     </h2>
 
     <?php if (empty($comments)): ?>
         <p class="no-comments">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>
     <?php else: ?>
-        <ul class="comments-list">
-            <?php foreach ($comments as $comment): ?>
-                <li class="comment-item" id="comment-<?= (int) $comment['id'] ?>">
-                    <div class="comment-avatar">
-                        <?= Helper::e(mb_substr((string) $comment['author_name'], 0, 1)) ?>
-                    </div>
-                    <div class="comment-body">
-                        <div class="comment-meta">
-                            <strong class="comment-author"><?= Helper::e($comment['author_name']) ?></strong>
-                            <span class="comment-date"><?= Helper::timeAgo($comment['created_at']) ?></span>
-                        </div>
-                        <div class="comment-content">
-                            <?= nl2br(Helper::e($comment['content'])) ?>
-                        </div>
-                    </div>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <?php $renderComments($comments); ?>
     <?php endif; ?>
 
     <?php if ($allowComments): ?>
@@ -150,6 +169,7 @@ $view->start('content'); ?>
             <h3>ثبت نظر</h3>
             <form action="<?= Helper::url('/post/' . rawurlencode((string) $post['slug']) . '/comment') ?>" method="post" class="comment-form">
                 <?= Helper::csrfField() ?>
+                <input type="hidden" name="parent_id" id="parent_id" value="">
                 <?php if ($currentUser === null): ?>
                     <div class="form-row">
                         <div class="form-group">

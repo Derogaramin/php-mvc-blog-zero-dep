@@ -71,8 +71,8 @@ final class PostController extends Controller
             $post['views'] = $postModel->views();
         }
 
-        // نظرات تأییدشده
-        $comments = $postModel !== null ? $postModel->approvedComments() : [];
+        // نظرات تأییدشده (به‌صورت درخت nested)
+        $comments = $postModel !== null ? Comment::approvedTree((int) $post['id']) : [];
 
         // برچسب‌های این پست
         $tags = Tag::forPost((int) $post['id']);
@@ -132,12 +132,24 @@ final class PostController extends Controller
         $authorName = $this->input('author_name', '');
         $authorEmail = $this->input('author_email', '');
         $content = $this->input('content', '');
+        $parentId = $this->input('parent_id', '');
+        $parentIdInt = ($parentId !== '' && ctype_digit($parentId)) ? (int) $parentId : null;
 
         // اگر کاربر لاگین کرده، از نام و ایمیل خودش استفاده می‌کنیم
         $currentUser = Helper::user();
         if ($currentUser !== null) {
             $authorName = $currentUser->name();
             $authorEmail = $currentUser->email();
+        }
+
+        // اگر parent_id داده شده، اعتبارسنجی کن که متعلق به همین پست است
+        if ($parentIdInt !== null) {
+            $parentComment = Comment::find($parentIdInt);
+            if ($parentComment === null || $parentComment->postId() !== $post->id() || !$parentComment->isApproved()) {
+                Session::flashType('error', 'نظر والد نامعتبر است.');
+                $this->redirect('/post/' . $post->slug());
+                return;
+            }
         }
 
         $validator = new Validator([
@@ -172,6 +184,7 @@ final class PostController extends Controller
             'content' => $content,
             'ip_address' => $this->app->request()->ip(),
             'user_agent' => $this->app->request()->userAgent(),
+            'parent_id' => $parentIdInt,
         ], $autoApprove = $currentUser?->isAdmin() ?? false);
 
         if ($isSpam) {

@@ -22,7 +22,7 @@ final class Comment extends Model
      */
     protected static function fillable(): array
     {
-        return ['post_id', 'user_id', 'author_name', 'author_email', 'content', 'status', 'ip_address', 'user_agent'];
+        return ['post_id', 'user_id', 'author_name', 'author_email', 'content', 'status', 'ip_address', 'user_agent', 'parent_id'];
     }
 
     public function id(): int
@@ -33,6 +33,12 @@ final class Comment extends Model
     public function postId(): int
     {
         return (int) ($this->attributes['post_id'] ?? 0);
+    }
+
+    public function parentId(): ?int
+    {
+        $value = $this->attributes['parent_id'] ?? null;
+        return $value === null ? null : (int) $value;
     }
 
     public function userId(): ?int
@@ -97,9 +103,43 @@ final class Comment extends Model
             'status' => $autoApprove ? 'approved' : 'pending',
             'ip_address' => $data['ip_address'] ?? null,
             'user_agent' => $data['user_agent'] ?? null,
+            'parent_id' => $data['parent_id'] ?? null,
         ]);
         $comment->save();
         return $comment;
+    }
+
+    /**
+     * نظرات تأییدشده یک پست به‌صورت درخت (nested).
+     *
+     * @return array<int, array<string, mixed>> نظرات ریشه
+     */
+    public static function approvedTree(int $postId): array
+    {
+        $rows = self::db()->query(
+            'SELECT * FROM comments WHERE post_id = ? AND status = ? ORDER BY created_at ASC',
+            [$postId, 'approved']
+        );
+        return self::buildTree($rows, null);
+    }
+
+    /**
+     * ساخت درخت از لیست مسطح.
+     *
+     * @param array<int, array<string, mixed>> $comments
+     * @return array<int, array<string, mixed>>
+     */
+    private static function buildTree(array $comments, ?int $parentId): array
+    {
+        $tree = [];
+        foreach ($comments as $c) {
+            $cParent = $c['parent_id'] !== null ? (int) $c['parent_id'] : null;
+            if ($cParent === $parentId) {
+                $c['children'] = self::buildTree($comments, (int) $c['id']);
+                $tree[] = $c;
+            }
+        }
+        return $tree;
     }
 
     /**

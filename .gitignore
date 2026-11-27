@@ -20,6 +20,8 @@ storage/uploads/*
 !storage/uploads/.gitkeep
 storage/cache/*
 !storage/cache/.gitkeep
+storage/backups/*
+!storage/backups/.gitkeep
 
 # OS / IDE
 .DS_Store

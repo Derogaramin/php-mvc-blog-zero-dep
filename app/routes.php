@@ -17,7 +17,10 @@ use App\Controllers\AdminController;
 use App\Controllers\AdminPostController;
 use App\Controllers\AdminUserController;
 use App\Controllers\AuthController;
+use App\Controllers\BackupController;
+use App\Controllers\FeedController;
 use App\Controllers\HomeController;
+use App\Controllers\NewsletterController;
 use App\Controllers\PostController;
 use App\Controllers\ProfileController;
 use App\Core\Router;
@@ -32,6 +35,15 @@ if ($router === null) {
 
 // میان‌افزار سراسری CSRF برای همه درخواست‌های POST/PUT/DELETE
 $router->use([CsrfMiddleware::class, 'verify']);
+
+// ===== RSS / Sitemap / Robots (عمومی، بدون CSRF) =====
+$router->get('/rss.xml', [FeedController::class, 'rss'], 'rss');
+$router->get('/sitemap.xml', [FeedController::class, 'sitemap'], 'sitemap');
+$router->get('/robots.txt', [FeedController::class, 'robots'], 'robots');
+
+// ===== Newsletter =====
+$router->post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'], 'newsletter.subscribe');
+$router->get('/newsletter/unsubscribe', [NewsletterController::class, 'unsubscribe'], 'newsletter.unsubscribe');
 
 // ===== مسیرهای عمومی =====
 $router->get('/', [HomeController::class, 'index'], 'home');
@@ -92,5 +104,11 @@ $router->group(['prefix' => '/admin', 'middleware' => [[AuthMiddleware::class, '
     $router->get('/users/{id}/edit', [AdminUserController::class, 'edit'], 'admin.users.edit');
     $router->post('/users/{id}/edit', [AdminUserController::class, 'update'], 'admin.users.update');
     $router->post('/users/{id}/delete', [AdminUserController::class, 'delete'], 'admin.users.delete');
+
+    // بکاپ
+    $router->get('/backup', [BackupController::class, 'index'], 'admin.backup.index');
+    $router->post('/backup/create', [BackupController::class, 'create'], 'admin.backup.create');
+    $router->get('/backup/{name}/download', [BackupController::class, 'download'], 'admin.backup.download');
+    $router->post('/backup/{name}/delete', [BackupController::class, 'delete'], 'admin.backup.delete');
 });
 
