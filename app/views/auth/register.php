@@ -39,8 +39,11 @@ $view->start('content'); ?>
 
             <div class="form-group">
                 <label for="password">رمز عبور</label>
-                <input type="password" id="password" name="password" required
-                    autocomplete="new-password">
+                <div class="password-field">
+                    <input type="password" id="password" name="password" required
+                        autocomplete="new-password">
+                    <button type="button" class="password-toggle" aria-label="نمایش رمز">👁</button>
+                </div>
                 <small class="form-hint">حداقل ۸ کاراکتر، شامل حرف بزرگ، حرف کوچک و عدد.</small>
                 <?php if (!empty($errors['password'])): ?>
                     <span class="form-error"><?= Helper::e($errors['password']) ?></span>
@@ -49,8 +52,11 @@ $view->start('content'); ?>
 
             <div class="form-group">
                 <label for="password_confirm">تکرار رمز عبور</label>
-                <input type="password" id="password_confirm" name="password_confirm" required
-                    autocomplete="new-password">
+                <div class="password-field">
+                    <input type="password" id="password_confirm" name="password_confirm" required
+                        autocomplete="new-password">
+                    <button type="button" class="password-toggle" aria-label="نمایش رمز">👁</button>
+                </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">ثبت‌نام</button>

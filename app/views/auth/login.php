@@ -29,9 +29,12 @@ $view->start('content'); ?>
 
             <div class="form-group">
                 <label for="password">رمز عبور</label>
-                <input type="password" id="password" name="password" required
-                    placeholder="••••••••"
-                    autocomplete="current-password">
+                <div class="password-field">
+                    <input type="password" id="password" name="password" required
+                        placeholder="••••••••"
+                        autocomplete="current-password">
+                    <button type="button" class="password-toggle" aria-label="نمایش رمز">👁</button>
+                </div>
                 <?php if (!empty($errors['password'])): ?>
                     <span class="form-error"><?= Helper::e($errors['password']) ?></span>
                 <?php endif; ?>

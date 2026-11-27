@@ -1,17 +1,18 @@
 <?php
 /**
- * صفحه اصلی — آخرین پست‌ها، پست‌های محبوب، دسته‌بندی‌ها
+ * صفحه اصلی — آخرین پست‌ها، پست‌های محبوب، دسته‌بندی‌ها، تگ کلود
  *
  * @var array<string, mixed> $data
- * @var \App\Core\View $view
  */
 
 use App\Helpers\Helper;
+use App\Models\Tag;
 
 $posts = $posts ?? [];
 $popular = $popular ?? [];
 $categories = $categories ?? [];
 $stats = $stats ?? ['posts' => 0, 'categories' => 0];
+$tags = Tag::allWithCounts();
 ?>
 
 <?php $view->start('content'); ?>
@@ -21,8 +22,8 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
     <div class="hero-content">
         <h1>به وبلاگ ما خوش آمدید</h1>
         <p class="hero-subtitle">
-            <?= number_format((int) $stats['posts']) ?> پست منتشرشده در
-            <?= number_format((int) $stats['categories']) ?> دسته‌بندی
+            <?= Helper::faNumber($stats['posts']) ?> پست منتشرشده در
+            <?= Helper::faNumber($stats['categories']) ?> دسته‌بندی
         </p>
         <div class="hero-actions">
             <a href="<?= Helper::url('/posts') ?>" class="btn btn-primary">مشاهده همه پست‌ها</a>
@@ -46,7 +47,10 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
     <div class="home-main">
         <?php if (!empty($posts)): ?>
         <section class="latest-posts">
-            <h2 class="section-title">آخرین پست‌ها</h2>
+            <h2 class="section-title">
+                <span>آخرین پست‌ها</span>
+                <a href="<?= Helper::url('/posts') ?>" class="btn btn-small btn-ghost">همه ←</a>
+            </h2>
             <div class="posts-grid">
                 <?php foreach ($posts as $post): ?>
                     <article class="post-card">
@@ -67,9 +71,9 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
                                 </a>
                             </h3>
                             <div class="post-meta">
-                                <span class="meta-author">✍ <?= Helper::e($post['author_name']) ?></span>
-                                <span class="meta-date">🕒 <?= Helper::timeAgo($post['published_at'] ?? $post['created_at']) ?></span>
-                                <span class="meta-comments">💬 <?= (int) ($post['comments_count'] ?? 0) ?></span>
+                                <span>✍ <?= Helper::e($post['author_name']) ?></span>
+                                <span>🕒 <?= Helper::timeAgo($post['published_at'] ?? $post['created_at']) ?></span>
+                                <span>💬 <?= Helper::faNumber($post['comments_count'] ?? 0) ?></span>
                             </div>
                             <?php if (!empty($post['excerpt'])): ?>
                                 <p class="post-excerpt"><?= Helper::e($post['excerpt']) ?></p>
@@ -77,14 +81,11 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
                                 <p class="post-excerpt"><?= Helper::summary((string) $post['content'], 150) ?></p>
                             <?php endif; ?>
                             <a href="<?= Helper::url('/post/' . rawurlencode((string) $post['slug'])) ?>" class="read-more">
-                                ادامه مطلب ←
+                                ادامه مطلب
                             </a>
                         </div>
                     </article>
                 <?php endforeach; ?>
-            </div>
-            <div class="section-actions">
-                <a href="<?= Helper::url('/posts') ?>" class="btn btn-ghost">مشاهده همه ←</a>
             </div>
         </section>
         <?php endif; ?>
@@ -100,7 +101,7 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
                         <a href="<?= Helper::url('/post/' . rawurlencode((string) $p['slug'])) ?>">
                             <?= Helper::e($p['title']) ?>
                         </a>
-                        <span class="popular-views"><?= number_format((int) $p['views']) ?> بازدید</span>
+                        <span class="popular-views"><?= Helper::faNumber($p['views']) ?> بازدید</span>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -115,8 +116,8 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
                     <?php if ((int) $cat['posts_count'] > 0): ?>
                     <li>
                         <a href="<?= Helper::url('/category/' . rawurlencode((string) $cat['slug'])) ?>">
-                            <?= Helper::e($cat['name']) ?>
-                            <span class="count"><?= (int) $cat['posts_count'] ?></span>
+                            <span><?= Helper::e($cat['name']) ?></span>
+                            <span class="count"><?= Helper::faNumber($cat['posts_count']) ?></span>
                         </a>
                     </li>
                     <?php endif; ?>
@@ -124,6 +125,37 @@ $stats = $stats ?? ['posts' => 0, 'categories' => 0];
             </ul>
         </section>
         <?php endif; ?>
+
+        <?php if (!empty($tags)): ?>
+        <section class="sidebar-section">
+            <h3 class="sidebar-title">برچسب‌های پرتکرار</h3>
+            <div class="tag-cloud">
+                <?php
+                $maxCount = 0;
+                foreach ($tags as $t) {
+                    $maxCount = max($maxCount, (int) $t['posts_count']);
+                }
+                foreach ($tags as $t):
+                    $size = $maxCount > 0 ? (int) ceil((int) $t['posts_count'] / $maxCount * 3) : 1;
+                ?>
+                <a href="<?= Helper::url('/tag/' . rawurlencode((string) $t['slug'])) ?>"
+                   class="tag-size-<?= $size ?>">#<?= Helper::e($t['name']) ?></a>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <?php endif; ?>
+
+        <section class="sidebar-section newsletter-widget">
+            <h3 class="sidebar-title">📬 خبرنامه</h3>
+            <p>برای دریافت آخرین پست‌ها در ایمیل خود، عضو شوید.</p>
+            <form action="<?= Helper::url('/newsletter/subscribe') ?>" method="post">
+                <?= Helper::csrfField() ?>
+                <div class="form-group" style="margin-bottom: var(--space-2)">
+                    <input type="email" name="email" placeholder="ایمیل شما" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-small">عضویت</button>
+            </form>
+        </section>
     </aside>
 </div>
 
