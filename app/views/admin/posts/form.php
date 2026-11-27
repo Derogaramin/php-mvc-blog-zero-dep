@@ -130,6 +130,21 @@ $view->start('content'); ?>
                             value="<?= Helper::e($post['featured_image'] ?? '') ?>"
                             placeholder="/uploads/featured.jpg">
                     </div>
+
+                    <div class="form-group">
+                        <label>یا تصویر جدید آپلود کنید</label>
+                        <div class="upload-zone" id="upload-zone">
+                            <input type="file" id="image-upload" accept="image/jpeg,image/png,image/webp" hidden>
+                            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('image-upload').click()">
+                                📁 انتخاب فایل
+                            </button>
+                            <p class="form-hint" style="text-align: center; margin-top: 8px;">
+                                JPG، PNG یا WebP — حداکثر ۲ مگابایت
+                            </p>
+                        </div>
+                        <div id="upload-status" style="margin-top: 8px;"></div>
+                    </div>
+
                     <?php if (!empty($post['featured_image'])): ?>
                         <img src="<?= Helper::e($post['featured_image']) ?>" alt="" class="featured-preview">
                     <?php endif; ?>

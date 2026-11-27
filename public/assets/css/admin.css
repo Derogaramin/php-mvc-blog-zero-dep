@@ -619,6 +619,23 @@
     line-height: 1.6;
 }
 
+/* === Upload zone === */
+.upload-zone {
+    border: 2px dashed var(--color-border-dark);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    text-align: center;
+    transition: var(--transition);
+    background: var(--color-bg-mute);
+}
+.upload-zone.drag-over {
+    border-color: var(--color-primary);
+    background: var(--color-primary-lighter);
+}
+.upload-zone:hover {
+    border-color: var(--color-border-dark);
+}
+
 /* === Responsive sidebar === */
 @media (max-width: 768px) {
     .admin-layout { grid-template-columns: 1fr; }

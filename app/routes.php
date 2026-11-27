@@ -23,6 +23,7 @@ use App\Controllers\HomeController;
 use App\Controllers\NewsletterController;
 use App\Controllers\PostController;
 use App\Controllers\ProfileController;
+use App\Controllers\UploadController;
 use App\Core\Router;
 use App\Middlewares\AuthMiddleware;
 use App\Middlewares\CsrfMiddleware;
@@ -110,5 +111,8 @@ $router->group(['prefix' => '/admin', 'middleware' => [[AuthMiddleware::class, '
     $router->post('/backup/create', [BackupController::class, 'create'], 'admin.backup.create');
     $router->get('/backup/{name}/download', [BackupController::class, 'download'], 'admin.backup.download');
     $router->post('/backup/{name}/delete', [BackupController::class, 'delete'], 'admin.backup.delete');
+
+    // آپلود تصویر
+    $router->post('/upload/image', [UploadController::class, 'image'], 'admin.upload.image');
 });
 
