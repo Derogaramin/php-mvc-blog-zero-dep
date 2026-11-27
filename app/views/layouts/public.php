@@ -178,7 +178,7 @@ $popularTags = Tag::allWithCounts();
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© <?= Helper::faDigits(date('Y')) ?> <?= Helper::e(Config::get('APP_NAME', 'وبلاگ')) ?> — تمام حقوق محفوظ است.</p>
+            <p>© <?= Helper::faDigits(date('Y')) ?> <?= Helper::e(Config::get('APP_NAME', 'وبلاگ')) ?> — ساخته‌شده با ❤ توسط <a href="https://github.com/Derogaramin" target="_blank" rel="noopener">Amin Derogar</a></p>
         </div>
     </div>
 </footer>

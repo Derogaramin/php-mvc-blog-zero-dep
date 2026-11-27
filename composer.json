@@ -1,16 +1,24 @@
 {
-    "name": "app/blog-mvc",
+    "name": "derogaramin/php-mvc-blog-zero-dep",
     "description": "وبلاگ حرفه‌ای PHP با معماری MVC خالص و بدون وابستگی خارجی",
     "type": "project",
     "license": "MIT",
-    "version": "1.0.0",
-    "keywords": ["php", "mvc", "blog", "zero-dependency", "no-framework"],
-    "homepage": "https://github.com/andrbi102/php-zero-dep",
+    "version": "1.1.0",
+    "keywords": ["php", "mvc", "blog", "zero-dependency", "no-framework", "persian", "rtl", "jalali", "sqlite", "pdo"],
+    "homepage": "https://github.com/Derogaramin/php-mvc-blog-zero-dep",
     "authors": [
         {
-            "name": "Blog MVC Project"
+            "name": "Amin Derogar",
+            "email": "derogaramin@gmail.com",
+            "homepage": "https://github.com/Derogaramin",
+            "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/Derogaramin/php-mvc-blog-zero-dep/issues",
+        "source": "https://github.com/Derogaramin/php-mvc-blog-zero-dep",
+        "docs": "https://github.com/Derogaramin/php-mvc-blog-zero-dep/tree/main/docs"
+    },
     "require": {
         "php": ">=8.2",
         "ext-pdo": "*",
@@ -33,7 +41,8 @@
         "migrate": "@php scripts/migrate.php",
         "seed": "@php scripts/seed.php",
         "test": "@php tests/run.php",
-        "fresh": "@php scripts/migrate.php --fresh && @php scripts/seed.php"
+        "fresh": "@php scripts/migrate.php --fresh && @php scripts/seed.php",
+        "backup": "@php scripts/backup.php"
     },
     "config": {
         "optimize-autoloader": true,

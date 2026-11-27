@@ -1,5 +1,9 @@
 # معماری پروژه
 
+**نویسنده:** Amin Derogar ([@Derogaramin](https://github.com/Derogaramin))
+**مخزن:** [php-mvc-blog-zero-dep](https://github.com/Derogaramin/php-mvc-blog-zero-dep)
+**نسخه:** 1.1.0
+
 ## نمای کلی
 
 این پروژه با معماری **MVC خالص** و **بدون هیچ وابستگی خارجی** ساخته شده است. تمام کد فریمورک به‌صورت دستی پیاده‌سازی شده است.

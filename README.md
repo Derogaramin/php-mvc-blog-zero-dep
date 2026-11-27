@@ -1,6 +1,46 @@
 # Blog MVC — پروژه وبلاگ حرفه‌ای PHP بدون وابستگی
 
-یک وبلاگ کامل و قابل استفاده در محیط پروداکشن با **معماری MVC خالص** و **صفر وابستگی خارجی** (بدون Composer، بدون فریمورک). الهام‌گرفته از الگوهای مخزن [`andrbi102/php-zero-dep`](https://github.com/andrbi102/php-zero-dep).
+<p align="center">
+  <img src="https://avatars.githubusercontent.com/u/198945388?v=4" width="120" height="120" alt="Amin Derogar" style="border-radius: 50%;">
+</p>
+
+<p align="center">
+  <strong>یک وبلاگ کامل و قابل استفاده در محیط پروداکشن با معماری MVC خالص و صفر وابستگی خارجی</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Derogaramin/php-mvc-blog-zero-dep/stargazers"><img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.2+"></a>
+  <a href="https://github.com/Derogaramin/php-mvc-blog-zero-dep/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Dependencies-0-brightgreen" alt="Dependencies: 0">
+  <img src="https://img.shields.io/badge/Tests-41%20passing-success" alt="Tests: 41 passing">
+  <img src="https://img.shields.io/badge/Version-1.1.0-blue" alt="Version 1.1.0">
+  <img src="https://img.shields.io/badge/Language-Persian%20%2F%20RTL-orange" alt="Persian / RTL">
+</p>
+
+<p align="center">
+  <a href="#نصب">نصب</a> •
+  <a href="#ویژگی‌ها">ویژگی‌ها</a> •
+  <a href="#ساختار-پروژه">ساختار</a> •
+  <a href="#امنیت">امنیت</a> •
+  <a href="https://github.com/Derogaramin/php-mvc-blog-zero-dep/issues">Issues</a> •
+  <a href="docs/deployment.md">Deployment</a>
+</p>
+
+---
+
+## درباره پروژه
+
+این پروژه با الهام از الگوهای مخزن [`andrbi102/php-zero-dep`](https://github.com/andrbi102/php-zero-dep) ساخته شده است. هدف نشان‌دادن این است که می‌توان یک وبلاگ کامل و production-ready را **بدون هیچ وابستگی خارجی** (بدون Composer، بدون فریمورک) با کیفیت حرفه‌ای ساخت.
+
+تمام کد فریمورک (روتر، دیتابیس، View، نشست، CSRF، Markdown parser، تبدیل تاریخ شمسی و...) به‌صورت دستی و با تمرکز بر امنیت و عملکرد پیاده‌سازی شده است.
+
+## نویسنده
+
+**Amin Derogar** (Derogaramin)
+
+- GitHub: [@Derogaramin](https://github.com/Derogaramin)
+- Email: derogaramin@gmail.com
+- Repository: [php-mvc-blog-zero-dep](https://github.com/Derogaramin/php-mvc-blog-zero-dep)
 
 ## ویژگی‌ها
 
@@ -14,8 +54,8 @@
 - Migrationهای نسخه‌دار با SQL خالص
 - لاگ فایل‌محور با ۸ سطح PSR-3 و پاک‌سازی داده حساس
 - مدیریت خطای سراسری با تشخیص CLI/Web
-- Markdown parser دست‌نویس (headings، bold، italic، code blocks، lists، quotes، links)
-- تبدیل تاریخ میلادی به شمسی (Jalali)
+- **Markdown parser دست‌نویس** (headings، bold، italic، code blocks، lists، quotes، links)
+- **تبدیل تاریخ میلادی به شمسی (Jalali)** با اعداد فارسی
 
 ### احراز هویت و امنیت
 - احراز هویت با `password_hash` (bcrypt)
@@ -34,8 +74,7 @@
 - صفحه‌بندی هوشمند (با ellipsis)
 - اسلاگ SEO-friendly با تشخیص تصادم
 - **Table of Contents** خودکار برای پست‌ها (از روی H2/H3)
-- پست‌های مرتبط
-- پست‌های محبوب
+- پست‌های مرتبط و پست‌های محبوب
 - شمارنده بازدید atomic
 - **آرشیو ماهانه** پست‌ها
 - **صفحه تماس با ما** با ذخیره در دیتابیس
@@ -44,8 +83,8 @@
 - **مدیریت کاربران** در پنل admin (با نقش‌های admin/author/user)
 - **آپلود تصویر شاخص** با drag-and-drop در ویرایشگر پست
 - **بکاپ دیتابیس** — ساخت، دانلود، حذف با gzip فشرده‌سازی
-- **RSS Feed** (/rss.xml) برای آخرین پست‌ها
-- **Sitemap** (/sitemap.xml) برای موتورهای جستجو
+- **RSS Feed** (`/rss.xml`) برای آخرین پست‌ها
+- **Sitemap** (`/sitemap.xml`) برای موتورهای جستجو
 - **robots.txt** با قواعد مناسب
 - **SEO meta tags** — Open Graph، Twitter Card، canonical
 - **Dark Mode** با toggle و ذخیره در localStorage
@@ -64,9 +103,12 @@
 ## نصب
 
 ```bash
-# ۱) استخراج ZIP
-unzip blog-mvc.zip -d blog
-cd blog
+# ۱) کلون یا استخراج پروژه
+git clone https://github.com/Derogaramin/php-mvc-blog-zero-dep.git
+cd php-mvc-blog-zero-dep
+
+# یا استخراج از ZIP:
+# unzip blog-mvc.zip -d blog && cd blog
 
 # ۲) کپی فایل محیط
 cp .env.example .env
@@ -105,7 +147,7 @@ php -S 127.0.0.1:8000 -t public public/router.php
 ## ساختار پروژه
 
 ```
-blog/
+php-mvc-blog-zero-dep/
 ├── public/                # نقطه ورود (DocumentRoot)
 │   ├── index.php          # Front controller
 │   ├── router.php         # Dev-server router
@@ -118,12 +160,12 @@ blog/
 │           ├── app.js     # JS عمومی (theme، search، password toggle، ...)
 │           └── admin.js   # JS مدیریت (image upload، sidebar، ...)
 ├── app/
-│   ├── Core/              # هسته فریمورک (۱۴ کلاس)
+│   ├── Core/              # هسته فریمورک (۱۵ کلاس)
 │   ├── Models/            # لایه Model (User, Post, Category, Tag, Comment)
 │   ├── Controllers/       # لایه Controller (۱۱ کنترلر)
 │   ├── Middlewares/       # میان‌افزارها (Auth, CSRF)
 │   ├── Helpers/           # Helper + JalaliDate
-│   └── views/             # ۲۷+ قالب View
+│   └── views/             # ۳۰+ قالب View
 ├── database/
 │   ├── migrations/        # ۷ فایل SQL نسخه‌دار
 │   └── blog.sqlite        # دیتابیس (runtime)
@@ -138,6 +180,8 @@ blog/
 ├── .env.example
 ├── composer.json
 ├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── AUTHOR.md
 ├── LICENSE
 └── README.md
 ```
@@ -173,6 +217,8 @@ Request ──> Router ──> Middleware ──> Controller ──> Model
 php tests/run.php
 ```
 
+تمام تست‌ها پاس می‌شوند ✓
+
 ## ویژگی‌های UI/UX
 
 - **Dark Mode** با toggle در هدر (با ذخیره در localStorage و تشخیص system preference)
@@ -187,6 +233,30 @@ php tests/run.php
 - **Keyboard shortcuts**: `/` برای تمرکز روی جستجو، `Esc` برای بستن
 - **Print stylesheet** برای صفحات پست
 
-## لایسنس
+## مستندات
 
-MIT — متن کامل در [LICENSE](LICENSE).
+- [Architecture](docs/architecture.md) — توضیح کامل معماری و الگوهای طراحی
+- [Deployment](docs/deployment.md) — راهنمای production با nginx + PHP-FPM
+- [Changelog](CHANGELOG.md) — تاریخچه تغییرات
+- [Contributing](CONTRIBUTING.md) — راهنمای مشارکت
+- [Author](AUTHOR.md) — اطلاعات نویسنده
+
+## مسیر地图 پروژه
+
+- [x] v1.0.0 — نسخه پایه با MVC، Auth، Admin Panel
+- [x] v1.1.0 — Markdown، Jalali، Dark Mode، TOC، Profile، User Management، RSS، Sitemap، Newsletter، Backup، Image Upload، Archive، Contact، Nested Comments
+- [ ] v1.2.0 (آینده) — API REST، Webhooks، Multi-language support، Full-text search با SQLite FTS
+
+## مجوز
+
+این پروژه تحت مجوز **MIT** منتشر شده است. متن کامل در [LICENSE](LICENSE).
+
+Copyright © 2026 **Amin Derogar** (Derogaramin)
+
+## حمایت
+
+اگر این پروژه برایتان مفید بود، لطفاً ⭐ بدهید و با دیگران به اشتراک بگذارید.
+
+<a href="https://github.com/Derogaramin/php-mvc-blog-zero-dep">
+  <img src="https://img.shields.io/badge/GitHub-Derogaramin%2Fphp--mvc--blog--zero--dep-181717?logo=github&logoColor=white" alt="GitHub Repo">
+</a>

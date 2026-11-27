@@ -1,5 +1,8 @@
 # بستر deployment با nginx + PHP-FPM
 
+**نویسنده:** Amin Derogar ([@Derogaramin](https://github.com/Derogaramin))
+**مخزن:** [php-mvc-blog-zero-dep](https://github.com/Derogaramin/php-mvc-blog-zero-dep)
+
 این پیکربندی برای production توصیه می‌شود. در development از `php -S` استفاده کنید.
 
 ## ۱) نصب پیش‌نیازها

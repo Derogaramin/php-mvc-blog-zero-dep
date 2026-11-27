@@ -3,6 +3,9 @@
 تمام تغییرات قابل‌توجه این پروژه در این فایل ثبت می‌شود.
 الگوی [Keep a Changelog](https://keepachangelog.com/) و نسخه‌بندی [SemVer](https://semver.org/).
 
+مخزن رسمی: [https://github.com/Derogaramin/php-mvc-blog-zero-dep](https://github.com/Derogaramin/php-mvc-blog-zero-dep)
+نویسنده: **Amin Derogar** ([@Derogaramin](https://github.com/Derogaramin))
+
 ## [1.1.0] — 2026-11-27
 
 ### Added
