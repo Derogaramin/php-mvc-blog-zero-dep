@@ -1,0 +1,54 @@
+# Apache configuration for shared hosting
+# Place this in public/.htaccess
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect everything to index.php unless it's a real file
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Security: deny access to sensitive files
+<FilesMatch "\.(env|gitignore|md|json|lock)$">
+    Require all denied
+</FilesMatch>
+
+# Security: deny access to non-public directories (if Apache serves the whole project)
+<IfModule mod_alias.c>
+    RedirectMatch 404 /app/.*$
+    RedirectMatch 404 /config/.*$
+    RedirectMatch 404 /database/.*$
+    RedirectMatch 404 /storage/.*$
+    RedirectMatch 404 /scripts/.*$
+    RedirectMatch 404 /tests/.*$
+    RedirectMatch 404 /docs/.*$
+</IfModule>
+
+# Charset
+AddDefaultCharset UTF-8
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json
+</IfModule>
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

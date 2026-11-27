@@ -1,0 +1,43 @@
+{
+    "name": "app/blog-mvc",
+    "description": "وبلاگ حرفه‌ای PHP با معماری MVC خالص و بدون وابستگی خارجی",
+    "type": "project",
+    "license": "MIT",
+    "version": "1.0.0",
+    "keywords": ["php", "mvc", "blog", "zero-dependency", "no-framework"],
+    "homepage": "https://github.com/andrbi102/php-zero-dep",
+    "authors": [
+        {
+            "name": "Blog MVC Project"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-sqlite3": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*"
+    },
+    "suggest": {
+        "ext-pdo_mysql": "For MySQL database backend instead of SQLite",
+        "ext-gd": "For image processing (if implementing image upload)",
+        "ext-fileinfo": "For MIME-type detection on file uploads (recommended)"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "serve": "@php -S 127.0.0.1:8000 -t public public/router.php",
+        "migrate": "@php scripts/migrate.php",
+        "seed": "@php scripts/seed.php",
+        "test": "@php tests/run.php",
+        "fresh": "@php scripts/migrate.php --fresh && @php scripts/seed.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist"
+    },
+    "minimum-stability": "stable"
+}
